@@ -48,10 +48,11 @@
         "@type": "OfferCatalog",
         "name": "Landlord services",
         "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tenant Find", "url": "https://catorstreet.com/services/tenant-find/"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Property Management", "url": "https://catorstreet.com/services/full-property-management/"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tenant Find Only", "url": "https://catorstreet.com/services/tenant-find/"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Management Service", "url": "https://catorstreet.com/services/full-property-management/"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Management with Rent Protection", "url": "https://catorstreet.com/services/full-management-rent-protection/"}},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Rent Collection", "url": "https://catorstreet.com/services/rent-collection/"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Property Sourcing", "url": "https://catorstreet.com/services/property-sourcing/"}}
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Property Find", "url": "https://catorstreet.com/services/property-sourcing/"}}
         ]
       }
     },
@@ -87,7 +88,7 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:78px;}
   .brand{display:flex;align-items:center;white-space:nowrap;}
   .logo-img{height:46px;width:auto;display:block;}
-  nav.menu{display:flex;gap:24px;}
+  nav.menu{display:flex;gap:20px;}
   nav.menu a{font-size:13.5px;font-weight:500;color:var(--ink-soft);white-space:nowrap;position:relative;min-height:36px;padding:4px 0;display:flex;align-items:center;}
   nav.menu a:hover{color:var(--ink);}
   nav.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--green);transition:width .3s;}
@@ -109,10 +110,12 @@
   .lead{font-size:19px;line-height:1.65;color:var(--ink-soft);max-width:42ch;}
   .hero-cta{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap;}
   .hero-index{border-left:1px solid var(--line);padding-left:32px;}
-  .hero-index .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:18px;}
+  .hero-index .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:14px;}
   .hero-index ul{list-style:none;}
-  .hero-index li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:15px;}
-  .hero-index li span:last-child{font-family:var(--serif);color:var(--green);}
+  .hero-index li{border-bottom:1px solid var(--line-soft);font-size:15px;}
+  .hero-index li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9.5px 0;transition:color .2s;}
+  .hero-index li a:hover{color:var(--green);}
+  .hero-index li span:last-child{font-family:var(--serif);color:var(--green);flex:0 0 auto;}
   .hero-img{height:430px;margin-top:64px;width:100%;object-fit:cover;display:block;border:1px solid var(--line);}
   .hero .accreditations{margin-top:24px;padding-top:16px;max-width:520px;}
   .hero .accreditations .ticker-head{display:block;margin-bottom:10px;}
@@ -151,15 +154,28 @@
   /* ---------- SERVICES (Direction B cards w/ imagery, light) ---------- */
   .services{background:var(--paper-2);}
   .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
-  .svc{border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;overflow:hidden;transition:.3s;}
+  .svc{border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;overflow:hidden;transition:.3s;scroll-margin-top:96px;}
   .svc:hover{transform:translateY(-5px);box-shadow:0 26px 52px -30px rgba(19,41,75,.38);border-color:var(--green);}
+  .svc.svc-featured{border-color:var(--green);background:#fffdf8;box-shadow:0 18px 40px -28px rgba(60,110,71,.38);}
   .svc .ph{height:164px;border:0;border-bottom:1px solid var(--line);}
-  .svc .svc-img{height:190px;width:100%;object-fit:cover;display:block;border-bottom:1px solid var(--line);}
+  .svc-media{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .svc-media .svc-img{border-bottom:0;}
+  .svc-badge{position:absolute;top:14px;right:14px;background:var(--green);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:2px;box-shadow:0 8px 18px -8px rgba(14,31,58,.45);}
+  .svc .svc-img{height:210px;width:100%;object-fit:cover;display:block;border-bottom:1px solid var(--line);}
+  .svc .svc-img-top{object-position:center 20%;}
+  .svc .svc-img-bottom{object-position:center bottom;}
+  .svc-panel{height:210px;padding:28px 30px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(460px 260px at 90% 110%, rgba(60,110,71,.42), transparent 65%),var(--navy);color:var(--paper);border-bottom:1px solid var(--line);}
+  .svc-panel .eyebrow{color:#8fc09a;margin-bottom:10px;}
+  .svc-panel-title{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.12;letter-spacing:-.01em;color:var(--paper);max-width:18ch;}
   .svc .body{padding:32px 30px 34px;display:flex;flex-direction:column;flex:1;}
   .svc .n{font-family:var(--serif);font-size:14px;color:var(--green);margin-bottom:12px;}
-  .svc h3{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.1;letter-spacing:-.01em;margin-bottom:13px;}
+  .svc h3{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.1;letter-spacing:-.01em;margin-bottom:10px;}
+  .svc .subtitle{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--green);margin:-4px 0 12px;}
   .svc p{font-size:15px;color:var(--ink-soft);}
   .svc .summary{min-height:72px;}
+  .svc-extra-list{list-style:none;margin-top:16px;display:grid;gap:10px;}
+  .svc-extra-list li{padding-left:16px;font-size:14px;line-height:1.45;color:var(--ink-soft);}
+  .svc-extra-list strong{color:var(--ink);font-weight:600;}
   .svc-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft);}
   .svc-meta .k{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:7px;}
   .svc-meta .v{display:block;font-family:var(--serif);font-size:19px;line-height:1.15;color:var(--navy);}
@@ -183,15 +199,23 @@
   .comparison{background:var(--paper);border-top:1px solid var(--line);}
   .compare-intro{max-width:760px;color:var(--ink-soft);font-size:16.5px;line-height:1.7;margin-top:-34px;margin-bottom:34px;}
   .compare-table-wrap{overflow-x:auto;border:1px solid var(--line);background:#fffdf8;}
-  .compare-table{width:100%;border-collapse:collapse;min-width:720px;}
-  .compare-table th,.compare-table td{padding:16px 18px;border-bottom:1px solid var(--line-soft);text-align:left;font-size:14.5px;}
-  .compare-table th{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;background:var(--paper);}
-  .compare-table th:first-child,.compare-table td:first-child{width:34%;color:var(--ink);font-weight:600;}
+  .compare-table{width:100%;border-collapse:collapse;min-width:760px;}
+  .compare-table th,.compare-table td{padding:15px 16px;border-bottom:1px solid var(--line-soft);text-align:left;font-size:14.5px;}
+  .compare-table th{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;background:var(--paper);vertical-align:bottom;}
+  .compare-table th:not(:first-child){text-align:center;}
+  .compare-table th:first-child,.compare-table td:first-child{width:30%;color:var(--ink);font-weight:600;}
+  .compare-table th.col-featured{background:rgba(60,110,71,.11);color:var(--ink);}
+  .compare-table td.col-featured{background:rgba(60,110,71,.045);}
+  .compare-table .rec-pill{display:inline-block;margin-bottom:6px;padding:3px 8px;background:var(--green);color:#fff;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;}
+  .compare-table tr.pricing-row td{font-weight:700;color:var(--navy);background:#fbf9f4;}
+  .compare-table tr.pricing-row td.col-featured{background:rgba(60,110,71,.09);color:var(--green-deep);}
   .compare-table tr:last-child td{border-bottom:0;}
   .compare-table td:not(:first-child){text-align:center;color:var(--ink-soft);}
-  .compare-table .yes{color:var(--green);font-weight:700;}
-  .compare-table .limited{color:var(--navy);font-weight:600;}
+  .compare-table .yes{color:var(--green);font-weight:700;font-size:16px;}
+  .compare-table .dash{color:#9a917f;}
+  .compare-table .limited{color:var(--navy);font-weight:600;font-size:13px;}
   .compare-note{margin-top:18px;color:var(--ink-soft);font-size:13.5px;line-height:1.65;max-width:92ch;}
+  .compare-note + .compare-note{margin-top:10px;font-size:12.5px;}
 
   /* ---------- AREAS ---------- */
   .areas-home{background:var(--paper-2);border-top:1px solid var(--line);}
@@ -279,6 +303,11 @@
   .cd .v{font-size:16px;color:#eef0f4;}
   .cd a{display:inline-flex;min-height:36px;align-items:center;}
   .cd a:hover{color:#8fc09a;}
+  .tenant-callout{margin-top:34px;padding:20px 22px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);border-radius:3px;}
+  .tenant-callout .k{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8fc09a;font-weight:600;margin-bottom:6px;}
+  .tenant-callout p{font-size:14.5px;color:#c3cbd9;margin-bottom:12px;}
+  .tenant-callout a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;}
+  .tenant-callout a:hover{color:#8fc09a;}
 
   /* form card */
   .form-card{background:var(--paper);border-radius:5px;padding:36px 34px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);}
@@ -346,7 +375,7 @@
     .lead{font-size:16.5px;line-height:1.58;}
     .hero-cta{gap:11px;margin-top:24px;}
     .hero-cta .btn{width:100%;justify-content:center;white-space:normal;text-align:center;}
-    .hero-index li{gap:18px;font-size:14px;}
+    .hero-index li a{gap:18px;font-size:14px;}
     .hero .accreditations{margin-top:22px;padding-top:18px;max-width:100%;}
     .hero .ticker{margin:0;width:100%;max-width:100%;}
     .hero .ticker::before,.hero .ticker::after{width:36px;}
@@ -360,7 +389,7 @@
     .why-item{padding:30px 24px;}
     .why-item h3{font-size:23px;}
     .svc-grid{gap:18px;}
-    .svc .svc-img{height:190px;}
+    .svc .svc-img,.svc-panel{height:190px;}
     .svc .body{padding:26px 24px 28px;}
     .svc .summary{min-height:0;}
     .svc-meta{grid-template-columns:1fr;gap:12px;}
@@ -418,6 +447,7 @@
       <a href="#trust">Trust</a>
       <a href="#faqs">FAQs</a>
       <a href="#testimonials">Clients</a>
+      <a href="report-repair/">Report a repair</a>
       <a href="#contact">Contact</a>
     </nav>
     <a href="#contact" class="btn btn-green">Contact us <span class="arr">→</span></a>
@@ -442,22 +472,24 @@
             </a>
             <a href="#contact" class="btn btn-ghost">Request a free consultation <span class="arr">→</span></a>
           </div>
-          <div class="accreditations" aria-label="Accreditations and protection schemes">
+          <div class="accreditations" aria-label="Accreditations, schemes and partners">
             <div class="ticker-head">
-              <span class="eyebrow">Accreditations &amp; schemes</span>
-              <span>Recognised memberships, redress and deposit protection partners.</span>
+              <span class="eyebrow">Accreditations &amp; partners</span>
+              <span>Recognised memberships, redress, deposit protection and partner schemes.</span>
             </div>
             <div class="ticker">
               <div class="ticker-track">
                 <div class="ticker-item"><img src="assets/trust/client-money-protect.png" alt="Client Money Protect" /></div>
                 <div class="ticker-item"><img src="assets/trust/property-redress-scheme.png" alt="Property Redress Scheme" /></div>
                 <div class="ticker-item"><img src="assets/trust/deposit-protection-service.png" alt="Deposit Protection Service" /></div>
+                <div class="ticker-item"><img src="assets/trust/reposit.png" alt="Reposit" /></div>
                 <div class="ticker-item"><img src="assets/trust/nrla.png" alt="National Residential Landlords Association" /></div>
                 <div class="ticker-item"><img src="assets/trust/london-landlord-accreditation.jpg" alt="London Landlord Accreditation Scheme" /></div>
                 <div class="ticker-item"><img src="assets/trust/atlas.png" alt="ATLAS" /></div>
                 <div class="ticker-item" aria-hidden="true"><img src="assets/trust/client-money-protect.png" alt="" /></div>
                 <div class="ticker-item" aria-hidden="true"><img src="assets/trust/property-redress-scheme.png" alt="" /></div>
                 <div class="ticker-item" aria-hidden="true"><img src="assets/trust/deposit-protection-service.png" alt="" /></div>
+                <div class="ticker-item" aria-hidden="true"><img src="assets/trust/reposit.png" alt="" /></div>
                 <div class="ticker-item" aria-hidden="true"><img src="assets/trust/nrla.png" alt="" /></div>
                 <div class="ticker-item" aria-hidden="true"><img src="assets/trust/london-landlord-accreditation.jpg" alt="" /></div>
                 <div class="ticker-item" aria-hidden="true"><img src="assets/trust/atlas.png" alt="" /></div>
@@ -468,10 +500,12 @@
         <div class="hero-index">
           <div class="lbl">What we do</div>
           <ul>
-            <li><span>Full Property Management</span><span>01</span></li>
-            <li><span>Tenant Find Service</span><span>02</span></li>
-            <li><span>Rent Collection</span><span>03</span></li>
-            <li><span>Property Find Service</span><span>04</span></li>
+            <li><a href="#service-tenant-find"><span>Tenant Find Only</span><span>01</span></a></li>
+            <li><a href="#service-full-management"><span>Full Management Service</span><span>02</span></a></li>
+            <li><a href="#service-rent-protection"><span>Full Management with Rent Protection</span><span>03</span></a></li>
+            <li><a href="#service-rent-collection"><span>Rent Collection</span><span>04</span></a></li>
+            <li><a href="#service-property-find"><span>Property Find</span><span>05</span></a></li>
+            <li><a href="#service-additional"><span>Additional Services</span><span>06</span></a></li>
           </ul>
         </div>
       </div>
@@ -517,15 +551,15 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">What we offer</span>
-        <h2>Four ways we <em>look after</em> your property</h2>
+        <h2>Six ways we <em>look after</em> your property</h2>
       </div>
       <div class="svc-grid">
-        <div class="svc">
-          <img class="svc-img" src="assets/svc-tenant-find.png" width="1774" height="887" loading="lazy" alt="Agent with keys at the door of a London townhouse" />
+        <div class="svc" id="service-tenant-find">
+          <img class="svc-img svc-img-top" src="assets/svc-tenant-find.jpg" width="1200" height="800" loading="lazy" alt="Letting agent welcoming a prospective tenant at the front door of a brick terraced home" />
           <div class="body">
             <span class="n">01</span>
             <h3>Tenant Find Only</h3>
-            <p class="summary">For landlords who prefer to manage their own property but want professional support finding a suitable tenant and setting up the tenancy correctly.</p>
+            <p class="summary">For landlords who prefer to manage their own property but want professional marketing, tenant sourcing, referencing and tenancy onboarding.</p>
             <details class="svc-details">
               <summary>View pricing &amp; what’s included</summary>
               <div class="svc-meta"><span><span class="k">Pricing</span><span class="v">Single fee £699</span></span><span><span class="k">Also known as</span><span class="v">Let Only Service</span></span></div>
@@ -540,12 +574,13 @@
             <a href="services/tenant-find/" class="more">Explore tenant find <span class="arr">→</span></a>
           </div>
         </div>
-        <div class="svc">
-          <img class="svc-img" src="assets/svc-management.png" width="1774" height="887" loading="lazy" alt="Letting agent showing a managed London living room" />
+
+        <div class="svc" id="service-full-management">
+          <img class="svc-img svc-img-top" src="assets/svc-management.jpg" width="1200" height="675" loading="lazy" alt="Property manager with a tablet outside a managed period home while a contractor checks the porch light" />
           <div class="body">
             <span class="n">02</span>
-            <h3>Full Management</h3>
-            <p class="summary">Complete management for landlords who want peace of mind that their investment is professionally managed and compliant.</p>
+            <h3>Full Management Service</h3>
+            <p class="summary">Comprehensive day-to-day property and tenancy management for landlords who want peace of mind that their investment is professionally managed and compliant.</p>
             <details class="svc-details">
               <summary>View pricing &amp; what’s included</summary>
               <div class="svc-meta"><span><span class="k">Pricing</span><span class="v">8 to 10% of rent pcm</span></span><span><span class="k">Includes</span><span class="v">Tenant Find</span></span></div>
@@ -560,12 +595,38 @@
             <a href="services/full-property-management/" class="more">Explore full management <span class="arr">→</span></a>
           </div>
         </div>
-        <div class="svc">
-          <img class="svc-img" src="assets/svc-rent-collection.png" width="1774" height="887" loading="lazy" alt="Desk with rental income dashboard, keys and card reader" />
+
+        <div class="svc svc-featured" id="service-rent-protection">
+          <div class="svc-media">
+            <img class="svc-img svc-img-bottom" src="assets/svc-rent-protection.jpg" width="1200" height="675" loading="lazy" alt="Red-brick period residential property with a plus emblem representing Full Management with Rent Protection" />
+            <span class="svc-badge">★ Recommended</span>
+          </div>
           <div class="body">
             <span class="n">03</span>
+            <h3>Full Management with Rent Protection</h3>
+            <p class="subtitle">(Hands-Free Letting plus)</p>
+            <p class="summary">All the benefits of our comprehensive Full Management Service with additional protection against qualifying rent arrears and associated risks.*</p>
+            <details class="svc-details">
+              <summary>View pricing &amp; what’s included</summary>
+              <div class="svc-meta"><span><span class="k">Pricing</span><span class="v">From 12.5% pcm*</span></span><span><span class="k">Proposal</span><span class="v">Tailored to property</span></span></div>
+              <ul>
+                <li>Fully Managed Property Service &amp; Dedicated Property Manager</li>
+                <li>Rent Protection* and Legal Support*</li>
+                <li>Professional Tenant Referencing &amp; Rent Collection</li>
+                <li>Compliance Monitoring, Property Inspection &amp; Maintenance Coordination</li>
+              </ul>
+              <p class="note">*Subject to the applicable Policy, eligibility criteria and terms. Rent protection is an optional additional service at additional cost, subject to provider acceptance, satisfactory referencing, policy terms, limits, exclusions and claims procedures. Cover is not part of the standard Full Management Service unless expressly selected and confirmed in writing. CSPS does not itself underwrite insurance or guarantee payment.</p>
+            </details>
+            <a href="services/full-management-rent-protection/" class="more">Explore rent protection <span class="arr">→</span></a>
+          </div>
+        </div>
+
+        <div class="svc" id="service-rent-collection">
+          <img class="svc-img" src="assets/svc-rent-collection.png" width="1774" height="887" loading="lazy" alt="Desk with rental income dashboard, keys and card reader" />
+          <div class="body">
+            <span class="n">04</span>
             <h3>Rent Collection</h3>
-            <p class="summary">Professional rent administration for landlords who handle daily management but want reliable payment monitoring and reporting.</p>
+            <p class="summary">Professional rental income administration for self-managing landlords who handle daily management but want reliable payment monitoring and reporting.</p>
             <details class="svc-details">
               <summary>View pricing &amp; what’s included</summary>
               <div class="svc-meta"><span><span class="k">Pricing</span><span class="v">4 to 5% of rent</span></span><span><span class="k">Minimum</span><span class="v">£50 pcm</span></span></div>
@@ -581,24 +642,49 @@
             <a href="services/rent-collection/" class="more">Explore rent collection <span class="arr">→</span></a>
           </div>
         </div>
-        <div class="svc">
-          <img class="svc-img" src="assets/hero-terrace.png" width="1672" height="941" loading="lazy" alt="London terraced houses suitable for buy-to-let investment" />
+
+        <div class="svc" id="service-property-find">
+          <img class="svc-img" src="assets/hero-terrace.png" width="1672" height="941" loading="lazy" alt="London terraced houses suitable for home purchase or buy-to-let investment" />
           <div class="body">
-            <span class="n">04</span>
+            <span class="n">05</span>
             <h3>Property Find</h3>
-            <p class="summary">A property sourcing service for investors who want help identifying, assessing and securing suitable rental opportunities.</p>
+            <p class="summary">Whether you are purchasing your next home, acquiring an investment property or expanding your portfolio, our personalised property finding service provides tailored support based on your requirements, objectives and budget.</p>
             <details class="svc-details">
               <summary>View pricing &amp; what’s included</summary>
               <div class="svc-meta"><span><span class="k">Pricing</span><span class="v">1% of purchase price</span></span><span><span class="k">Includes</span><span class="v">Let Only package</span></span></div>
               <ul>
-                <li>Suitable investment properties based on your criteria</li>
+                <li>Suitable properties sourced against your requirements and budget</li>
                 <li>Investment analysis covering yield, cash flow and risk</li>
-                <li>Shortlisted deals with supporting data</li>
+                <li>Shortlisted opportunities with supporting data</li>
                 <li>Negotiation support, introductions and transition to letting</li>
               </ul>
-              <div class="best"><strong>Best for:</strong> investors seeking data informed sourcing and a smooth path into let only or full management.</div>
+              <div class="best"><strong>Best for:</strong> buyers and investors seeking tailored acquisition support and a smooth path into letting or management.</div>
             </details>
-            <a href="services/property-sourcing/" class="more">Explore property sourcing <span class="arr">→</span></a>
+            <a href="services/property-sourcing/" class="more">Enquire about property finding <span class="arr">→</span></a>
+          </div>
+        </div>
+
+        <div class="svc" id="service-additional">
+          <div class="svc-panel">
+            <span class="eyebrow">Bespoke landlord support</span>
+            <div class="svc-panel-title">Additional Landlord Services</div>
+          </div>
+          <div class="body">
+            <span class="n">06</span>
+            <h3>Additional Services</h3>
+            <p class="summary">Standalone Rent Protection, Property Compliance, Maintenance &amp; Refurbishment, Tenancy Administration, Inventory &amp; Inspections, and Management Takeover.</p>
+            <details class="svc-details">
+              <summary>View all 6 additional landlord services</summary>
+              <ul class="svc-extra-list">
+                <li><strong>Standalone Rent Protection</strong> — Rental income protection and associated claims support, subject to eligibility.</li>
+                <li><strong>Property Compliance</strong> — Safety certificates, licensing and regulatory support.</li>
+                <li><strong>Maintenance &amp; Refurbishment</strong> — Contractor sourcing, repairs and works coordination.</li>
+                <li><strong>Tenancy Administration</strong> — Referencing, Right to Rent checks, tenancy documentation and deposit administration.</li>
+                <li><strong>Inventory &amp; Inspections</strong> — Inventories, check-ins, property inspections and check-outs.</li>
+                <li><strong>Management Takeover</strong> — Support for landlords transferring from another managing agent or self-management.</li>
+              </ul>
+            </details>
+            <a href="#contact" class="more">Enquire about additional services <span class="arr">→</span></a>
           </div>
         </div>
       </div>
@@ -643,26 +729,122 @@
             <tr>
               <th scope="col">Service</th>
               <th scope="col">Tenant Find</th>
-              <th scope="col">Rent Collection</th>
               <th scope="col">Fully Managed</th>
+              <th scope="col" class="col-featured"><span class="rec-pill">Recommended</span><br />Fully Managed Plus</th>
+              <th scope="col">Rent Collection</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Property marketing</td><td class="yes">Included</td><td>Not included</td><td class="yes">Included</td></tr>
-            <tr><td>Tenant referencing</td><td class="yes">Included</td><td>Not included</td><td class="yes">Included</td></tr>
-            <tr><td>Right to Rent checks</td><td class="yes">Included</td><td>Not included</td><td class="yes">Included</td></tr>
-            <tr><td>Tenancy agreement</td><td class="yes">Included</td><td>Not included</td><td class="yes">Included</td></tr>
-            <tr><td>Rent collection</td><td>Not included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Monthly statements</td><td>Not included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Arrears chasing</td><td>Not included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Property inspections</td><td>Not included</td><td>Not included</td><td class="yes">Included</td></tr>
-            <tr><td>Maintenance coordination</td><td>Not included</td><td>Not included</td><td class="yes">Included</td></tr>
-            <tr><td>Tenant management</td><td>Not included</td><td>Not included</td><td class="yes">Included</td></tr>
-            <tr><td>Compliance management</td><td class="limited">Limited</td><td class="limited">Limited</td><td class="yes">Included</td></tr>
+            <tr class="pricing-row">
+              <td>Pricing</td>
+              <td>£699</td>
+              <td>8–10%</td>
+              <td class="col-featured">From 12.5%*</td>
+              <td>4–5% (min. £50 pcm)</td>
+            </tr>
+            <tr>
+              <td>Property marketing</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Accompanied viewings</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Tenant referencing</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Right to Rent checks</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Tenancy onboarding &amp; agreement</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Monthly rent collection</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+            </tr>
+            <tr>
+              <td>Monthly landlord statements</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+            </tr>
+            <tr>
+              <td>Rent arrears monitoring &amp; chasing</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="yes" aria-label="Included">✓</td>
+            </tr>
+            <tr>
+              <td>Maintenance coordination</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Compliance monitoring</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="limited">Limited</td>
+            </tr>
+            <tr>
+              <td>Property inspections</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Ongoing tenant management</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes" aria-label="Included">✓</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Rent Protection*</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
+            <tr>
+              <td>Associated legal expenses cover*</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="dash" aria-label="Not included">—</td>
+              <td class="yes col-featured" aria-label="Included">✓</td>
+              <td class="dash" aria-label="Not included">—</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p class="compare-note">This table is a summary of key services only. Full responsibilities, exclusions, fees and terms are set out in our Terms of Business and service agreements. Landlords remain responsible for legal obligations unless responsibilities are expressly delegated to Cator Street Property Services in writing.</p>
+      <p class="compare-note">*Fully Managed Plus (Full Management with Rent Protection) includes optional rent protection and associated legal support subject to the applicable Policy, provider acceptance, satisfactory referencing, eligibility criteria, terms, limits, exclusions and claims procedures. CSPS does not itself underwrite insurance or guarantee payment.</p>
     </div>
   </section>
 
@@ -710,7 +892,7 @@
           </details>
           <details class="faq-item">
             <summary>What services do you offer?</summary>
-            <p>We offer tenant find, rent collection, full management, property sourcing and investment support. We can also help with compliance management and supported letting requirements where appropriate.</p>
+            <p>We offer tenant find, full management, full management with rent protection, rent collection, property finding and additional landlord services including compliance, inventory and management takeover support.</p>
           </details>
           <details class="faq-item">
             <summary>How much can I rent my property for?</summary>
@@ -745,7 +927,7 @@
           </details>
           <details class="faq-item">
             <summary>How do I report maintenance?</summary>
-            <p>Maintenance issues should be reported as soon as possible through the appropriate reporting channel. Emergency issues affecting safety should be reported immediately.</p>
+            <p>Maintenance issues should be reported as soon as possible using our online <a href="report-repair/">Report a repair or property issue</a> form. If there is an immediate danger to life or a serious emergency, contact the relevant emergency service straight away.</p>
           </details>
         </div>
       </div>
@@ -781,6 +963,11 @@
           <div class="cd"><span class="k">Email</span><span class="v"><a href="mailto:info@catorstreet.com">info@catorstreet.com</a></span></div>
           <div class="cd"><span class="k">Office</span><span class="v">Old Court House, New Road Avenue,<br />Chatham, Kent ME4 6BE</span></div>
         </div>
+        <div class="tenant-callout">
+          <span class="k">For current tenants</span>
+          <p>Need to report a maintenance issue or property concern?</p>
+          <a href="report-repair/">Report a repair or property issue <span class="arr">→</span></a>
+        </div>
       </div>
 
       <form class="form-card" action="https://formsubmit.co/info@catorstreet.com" method="POST">
@@ -793,7 +980,7 @@
           <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" name="phone" placeholder="07000 000000" /></div>
         </div>
         <div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" placeholder="you@example.com" required /></div>
-        <div class="field"><label for="interest">I'm interested in</label><select id="interest" name="interested_in"><option>Tenant Find Only</option><option>Full Property Management</option><option>Rent Collection</option><option>Property Find</option><option>General enquiry</option></select></div>
+        <div class="field"><label for="interest">I'm interested in</label><select id="interest" name="interested_in"><option>Tenant Find Only</option><option>Full Management Service</option><option>Full Management with Rent Protection</option><option>Rent Collection</option><option>Property Find</option><option>Additional Services</option><option>General enquiry</option></select></div>
         <div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" placeholder="Tell us a little about your property and what you're looking for…" required></textarea></div>
         <button type="submit" class="btn btn-green">Send enquiry <span class="arr">→</span></button>
         <p class="form-note">We'll reply within one working day. You'll hear directly from us.</p>
@@ -818,14 +1005,17 @@
         <a href="#trust">Trust &amp; compliance</a>
         <a href="#faqs">FAQs</a>
         <a href="#testimonials">Clients</a>
+        <a href="report-repair/">Report a repair</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="f-col">
         <h4>Services</h4>
         <a href="services/tenant-find/">Tenant Find Only</a>
-        <a href="services/full-property-management/">Full Management</a>
+        <a href="services/full-property-management/">Full Management Service</a>
+        <a href="services/full-management-rent-protection/">Full Management with Rent Protection</a>
         <a href="services/rent-collection/">Rent Collection</a>
-        <a href="services/property-sourcing/">Property Sourcing</a>
+        <a href="services/property-sourcing/">Property Find</a>
+        <a href="#service-additional">Additional Services</a>
       </div>
       <div class="f-col">
         <h4>Compliance</h4>
