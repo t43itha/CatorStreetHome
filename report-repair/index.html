@@ -28,17 +28,27 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="../"><img src="../assets/cator-logo.png" width="250" height="150" alt="Cator Street Property Services" /></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="../">Home</a>
-        <a href="../index.html#services">Services</a>
-        <a href="../areas/london/">London</a>
-        <a href="../areas/kent/">Kent</a>
-        <a href="../report-repair/" aria-current="page">Report a repair</a>
+  <header class="site-header report-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/cator-logo.png" width="250" height="150" alt="Cator Street Property Services home" /></a>
+      <button type="button" aria-label="Open menu" aria-controls="report-menu" aria-expanded="false" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M1 4h18M1 10h18M1 16h18" />
+          <path d="M3 3l14 14M3 17L17 3" />
+        </svg>
+      </button>
+      <nav id="report-menu" aria-label="Primary">
+        <a href="../#about">About</a>
+        <a href="../#why">Why us</a>
+        <a href="../#services">Services</a>
+        <a href="../#areas">Areas</a>
+        <a href="../#trust">Trust</a>
+        <a href="../#faqs">FAQs</a>
+        <a href="../#testimonials">Clients</a>
+        <a href="#repair-form" aria-current="page">Report a repair</a>
+        <a href="../#contact">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="tel:+447879308117">Call 07879 308117</a>
+      <a class="btn btn-primary" href="../#contact">Contact us →</a>
     </div>
   </header>
 
@@ -315,40 +325,88 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="report-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <img class="footer-logo" src="../assets/cator-logo.png" width="250" height="150" alt="Cator Street Property Services" />
-          <p>Property management for landlords and tenants across London and Kent.</p>
+      <div class="f-top">
+        <div class="f-brand">
+          <span class="plaque"><img class="logo-img" src="../assets/cator-logo.png" alt="Cator Street Property Services" /></span>
+          <p>Professional property management for landlords across London, Kent and surrounding areas.</p>
         </div>
-        <div>
-          <h3>Services</h3>
+        <div class="f-col">
+          <h4>Explore</h4>
+          <a href="../#about">About</a>
+          <a href="../#why">Why us</a>
+          <a href="../#services">Services</a>
+          <a href="../#areas">Areas</a>
+          <a href="../#trust">Trust &amp; compliance</a>
+          <a href="../#faqs">FAQs</a>
+          <a href="../#testimonials">Clients</a>
+          <a href="#repair-form">Report a repair</a>
+          <a href="../#contact">Contact</a>
+        </div>
+        <div class="f-col">
+          <h4>Services</h4>
           <a href="../services/tenant-find/">Tenant Find Only</a>
           <a href="../services/full-property-management/">Full Management Service</a>
           <a href="../services/full-management-rent-protection/">Full Management with Rent Protection</a>
           <a href="../services/rent-collection/">Rent Collection</a>
           <a href="../services/property-sourcing/">Property Find</a>
+          <a href="../#service-additional">Additional Services</a>
         </div>
-        <div>
-          <h3>Areas &amp; Tenants</h3>
-          <a href="../areas/london/">London</a>
-          <a href="../areas/kent/">Kent</a>
-          <a href="../report-repair/">Report a repair</a>
+        <div class="f-col">
+          <h4>Compliance</h4>
+          <span class="cert-request">CMP Certificate available on request</span>
+          <a href="../assets/documents/prs-membership-certificate.pdf">PRS Certificate</a>
+          <a href="../assets/documents/complaints-procedure.pdf">Complaints Procedure</a>
+          <a href="../assets/documents/privacy-notice-gdpr.pdf">Privacy Notice</a>
         </div>
-        <div>
-          <h3>Contact</h3>
-          <a href="tel:+447879308117">07879 308117</a>
-          <a href="mailto:info@catorstreet.com">info@catorstreet.com</a>
-          <a href="../assets/documents/privacy-notice-gdpr.pdf">Privacy notice</a>
+        <div class="f-col f-contact">
+          <h4>Contact</h4>
+          <p>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a href="tel:+447879308117" aria-label="Phone: 07879 308117">07879 308117</a>
+          </p>
+          <p>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <a href="mailto:info@catorstreet.com" aria-label="Email: info@catorstreet.com">info@catorstreet.com</a>
+          </p>
+          <p>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span aria-label="Address: Old Court House, New Road Avenue, Chatham, Kent ME4 6BE">Old Court House, New Road Avenue, Chatham, Kent ME4 6BE</span>
+          </p>
         </div>
       </div>
-      <div class="footer-bottom">© 2026 Cator Street Property Services</div>
+      <div class="f-bottom">
+        <span>© 2026 Cator Street Property Services. All rights reserved.</span>
+        <span>Client Money Protect CMP015256 · Property Redress Scheme PRS058035</span>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
+      const header = document.querySelector(".report-header");
+      const toggle = header.querySelector("button");
+      toggle.hidden = false;
+      function setMenu(open) {
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+      header.querySelector("nav").addEventListener("click", () => setMenu(false));
+      header.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+
       const form = document.getElementById("repair-form");
       const dateInput = document.getElementById("date-noticed");
       const dateNotSure = document.getElementById("date-not-sure");

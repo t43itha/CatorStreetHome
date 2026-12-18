@@ -63,6 +63,24 @@ h2{font-size:44px;line-height:1.08}h3{font-size:25px;line-height:1.15}
 .disclaimer-box strong{color:var(--ink)}
 
 /* Tenant repair reporting page */
+.report-header .wrap{max-width:1240px;min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.report-header .brand img{width:auto;height:46px}
+.report-header nav{display:flex;gap:20px;font-size:13.5px;font-weight:500;color:var(--ink-soft)}
+.report-header nav a{display:flex;align-items:center;min-height:44px}
+.report-header nav a:is(:hover,[aria-current]){color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.report-header button{display:none}
+@media(max-width:1100px){
+  .report-header{position:relative}
+  .report-header .wrap{flex-wrap:wrap;padding-block:16px}
+  .report-header .brand img{height:38px}
+  .report-header button:not([hidden]){display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .report-header nav{width:100%;flex-direction:column;gap:0;font-size:14px}
+  .report-header nav a{border-bottom:1px solid var(--line-soft)}
+  .report-header .btn{width:100%}
+  .report-header button:not([hidden])[aria-expanded="false"] ~ :is(nav,.btn),
+  .report-header button[aria-expanded="false"] path:last-child,
+  .report-header button[aria-expanded="true"] path:first-child{display:none}
+}
 .emergency-banner{background:#fff7f5;border:1px solid #d9a79c;border-left:4px solid #a63226;padding:24px 28px;margin-top:32px}
 .emergency-banner h2{font-family:var(--serif);font-size:26px;line-height:1.15;color:#7c2017;margin-bottom:10px}
 .emergency-banner p{font-size:15px;color:#4a231f;max-width:74ch}
@@ -140,3 +158,31 @@ h2{font-size:44px;line-height:1.08}h3{font-size:25px;line-height:1.15}
   section{padding:64px 0}.feature-grid,.steps,.service-list,.footer-grid{grid-template-columns:1fr}.faq-item{grid-template-columns:1fr;gap:10px}.cta-box{align-items:flex-start;flex-direction:column}h2{font-size:36px}
 }
 @media(max-width:480px){.nav-links{display:grid;grid-template-columns:repeat(2,1fr)}h1{font-size:39px}.hero-actions .btn{width:100%}}
+
+/* Repair page footer */
+.report-footer{background:var(--navy-deep);color:#c3cbd9;padding:74px 0 40px;line-height:1.6}
+.report-header .wrap,.report-footer .wrap{max-width:1240px;padding-inline:56px}
+.report-footer .f-top{display:grid;grid-template-columns:1.45fr .85fr .95fr 1fr 1.2fr;gap:32px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.report-footer .plaque{display:inline-flex;background:#fff;border-radius:11px;padding:11px 16px;box-shadow:0 8px 22px -12px rgba(0,0,0,.5)}
+.report-footer .logo-img{width:auto;height:52px}
+.report-footer .f-brand p{margin-top:20px;font-size:14px;max-width:34ch}
+.report-footer h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8493ab;font-weight:600;margin-bottom:18px}
+.report-footer .f-col > :where(a,p,.cert-request){display:block;font-size:14px;margin-bottom:11px}
+.report-footer a:hover{color:#fff}
+.report-footer .f-col.f-contact p{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+.report-footer .contact-icon{display:flex;color:#8493ab;margin-top:3px}
+.report-footer svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.report-footer .f-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:12.5px;color:#7888a0;flex-wrap:wrap;gap:12px}
+@media(max-width:1080px){
+  .report-footer .f-top{grid-template-columns:1fr;gap:28px}
+  .report-footer .f-col > a{min-height:40px;display:flex;align-items:center;margin-bottom:2px}
+}
+@media(max-width:760px){
+  .report-footer{padding:54px 0 32px}
+  .report-header .wrap,.report-footer .wrap{padding-inline:22px}
+  .report-footer .f-top{gap:30px;padding-bottom:34px}
+  .report-footer .logo-img{height:44px}
+  .report-footer .f-col > a{min-height:36px}
+  .report-footer .f-bottom{flex-direction:column;align-items:start;gap:8px}
+}
+@media(max-width:390px){.report-header .wrap,.report-footer .wrap{padding-inline:18px}}
