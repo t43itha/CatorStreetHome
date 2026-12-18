@@ -92,9 +92,14 @@
             <input type="hidden" name="report_reference" id="report-reference" value="" />
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
+            <div id="report-progress" hidden>
+              <p class="eyebrow" id="step-count" aria-live="polite"></p>
+              <progress aria-label="Report progress"></progress>
+            </div>
+
             <!-- 1. Property & contact details -->
             <fieldset class="form-section">
-              <legend>1. Property &amp; contact details</legend>
+              <legend tabindex="-1">Property &amp; contact details</legend>
               <p class="section-hint">We match your report against the property and tenancy record.</p>
 
               <div class="field-row">
@@ -144,7 +149,7 @@
 
             <!-- 2. About the issue -->
             <fieldset class="form-section">
-              <legend>2. About the issue</legend>
+              <legend tabindex="-1">About the issue</legend>
               <p class="section-hint">Clear details help us assess the issue and instruct the right contractor.</p>
 
               <div class="field-row">
@@ -156,7 +161,7 @@
                     <option value="Heating / hot water">Heating / hot water</option>
                     <option value="Electrical">Electrical</option>
                     <option value="Appliance">Appliance</option>
-                    <option value="Doors / windows / locks">Doors / windows / locks</option>
+                    <option value="Doors / windows / locks">Doors, windows, locks</option>
                     <option value="Damp / mould">Damp / mould</option>
                     <option value="Pest">Pest</option>
                     <option value="Safety / security">Safety / security</option>
@@ -196,7 +201,7 @@
 
             <!-- 3. Safety, urgency & access -->
             <fieldset class="form-section">
-              <legend>3. Urgency, actions &amp; access</legend>
+              <legend tabindex="-1">Urgency, actions &amp; access</legend>
               <p class="section-hint">Let us know if anyone is at risk and how access can be arranged.</p>
 
               <div class="field">
@@ -227,9 +232,9 @@
                 <div class="field">
                   <label for="access-permission">Permission to enter if absent?</label>
                   <select id="access-permission" name="permission_to_enter_if_absent">
-                    <option value="Please discuss before entry">Please discuss before entry</option>
-                    <option value="Yes – with prior notice">Yes – with prior notice</option>
-                    <option value="No – tenant must be present">No – tenant must be present</option>
+                    <option value="Please discuss before entry">Discuss entry first</option>
+                    <option value="Yes – with prior notice">Yes, with prior notice</option>
+                    <option value="No – tenant must be present">No, I must be present</option>
                   </select>
                 </div>
               </div>
@@ -243,7 +248,7 @@
 
             <!-- 4. Photos, declaration & privacy -->
             <fieldset class="form-section">
-              <legend>4. Photos, declaration &amp; privacy</legend>
+              <legend tabindex="-1">Photos, declaration &amp; privacy</legend>
 
               <div class="field">
                 <label for="issue-media">Photos or short video (optional)</label>
@@ -265,11 +270,13 @@
                 <p>For full details on how we handle personal data and your rights, please read our <a href="../assets/documents/privacy-notice-gdpr.pdf">Privacy Notice (PDF)</a>.</p>
               </div>
 
-              <div class="submit-row">
-                <button type="submit" class="btn btn-primary">Submit repair report →</button>
-                <span class="field-help">Before submitting, please ensure immediate safety emergencies have been reported to emergency services first.</span>
-              </div>
+              <p class="field-help">Before submitting, please ensure immediate safety emergencies have been reported to emergency services first.</p>
             </fieldset>
+
+            <div class="submit-row">
+              <button type="button" class="btn btn-secondary" id="report-back" hidden>Back</button>
+              <button type="submit" class="btn btn-primary">Submit repair report →</button>
+            </div>
           </form>
 
           <aside class="report-aside" aria-label="Guidance and what happens next">
@@ -382,7 +389,51 @@
         return `CSPS-${y}${m}${d}-${rand}`;
       }
 
-      form.addEventListener("submit", () => {
+      const steps = Array.from(form.querySelectorAll("fieldset"));
+      const progress = document.getElementById("report-progress");
+      const bar = progress.querySelector("progress");
+      const count = document.getElementById("step-count");
+      const back = document.getElementById("report-back");
+      const forward = form.querySelector('button[type="submit"]');
+      const submitLabel = forward.textContent;
+      let current = 0;
+
+      function showStep(index, moveFocus = true) {
+        current = index;
+        steps.forEach((step, i) => { step.hidden = i !== index; });
+        count.textContent = `Step ${index + 1} of ${steps.length}`;
+        bar.value = index + 1;
+        back.hidden = index === 0;
+        forward.textContent = index === steps.length - 1 ? submitLabel : "Continue →";
+        if (moveFocus) {
+          steps[index].querySelector("legend").focus({ preventScroll: true });
+          form.scrollIntoView({ block: "start", behavior: "instant" });
+        }
+      }
+
+      // Keep all fields enabled so the final multipart request includes every step.
+      form.noValidate = true;
+      progress.hidden = false;
+      bar.max = steps.length;
+      showStep(0, false);
+      back.addEventListener("click", () => showStep(current - 1));
+
+      form.addEventListener("submit", (event) => {
+        for (let i = 0; i <= current; i++) {
+          const invalid = steps[i].querySelector(":invalid");
+          if (invalid) {
+            event.preventDefault();
+            if (i !== current) showStep(i);
+            invalid.reportValidity();
+            return;
+          }
+        }
+        if (current < steps.length - 1) {
+          event.preventDefault();
+          showStep(current + 1);
+          return;
+        }
+
         const address = document.getElementById("property-address").value.trim();
         const postcode = document.getElementById("property-postcode").value.trim();
         const fullAddress = postcode ? `${address}, ${postcode}` : address;
