@@ -97,7 +97,7 @@
           <form class="report-form" id="repair-form" action="https://formsubmit.co/info@catorstreet.com" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="_subject" id="form-subject" value="Tenant repair report – catorstreet.com" />
             <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_autoresponse" id="report-receipt" value="Thank you for submitting your repair report to Cator Street Property Services. Please keep this copy for your records." />
             <input type="hidden" name="_next" id="form-next" value="" />
             <input type="hidden" name="report_reference" id="report-reference" value="" />
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -280,6 +280,7 @@
                 <p>For full details on how we handle personal data and your rights, please read our <a href="../assets/documents/privacy-notice-gdpr.pdf">Privacy Notice (PDF)</a>.</p>
               </div>
 
+              <p class="field-help">We’ll email a copy of your report to <strong id="receipt-address" style="overflow-wrap:anywhere">the address you entered</strong>. Please check it’s correct before submitting.</p>
               <p class="field-help">Before submitting, please ensure immediate safety emergencies have been reported to emergency services first.</p>
             </fieldset>
 
@@ -454,6 +455,8 @@
       const back = document.getElementById("report-back");
       const forward = form.querySelector('button[type="submit"]');
       const submitLabel = forward.textContent;
+      const receipt = document.getElementById("report-receipt");
+      const receiptMessage = receipt.value;
       let current = 0;
 
       function showStep(index, moveFocus = true) {
@@ -463,6 +466,9 @@
         bar.value = index + 1;
         back.hidden = index === 0;
         forward.textContent = index === steps.length - 1 ? submitLabel : "Continue →";
+        if (index === steps.length - 1) {
+          document.getElementById("receipt-address").textContent = form.elements.namedItem("email").value;
+        }
         if (moveFocus) {
           steps[index].querySelector("legend").focus({ preventScroll: true });
           form.scrollIntoView({ block: "start", behavior: "instant" });
@@ -500,6 +506,7 @@
         const ref = generateRef();
 
         refInput.value = ref;
+        receipt.value = `${receiptMessage} Your report reference is ${ref}. If the issue gets worse or becomes urgent, please call 07879 308117 and quote this reference.`;
         subjectInput.value = `We have received a report – ${fullAddress} (${ref})`;
 
         if (window.location.protocol === "http:" || window.location.protocol === "https:") {
