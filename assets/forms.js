@@ -24,8 +24,8 @@
     let error = "";
     if (file && !/\.(jpe?g|png|webp|heic|heif|mp4|mov|webm)$/i.test(file.name)) {
       error = "Choose one of the listed photo or video formats.";
-    } else if (file && file.size > 4000000) {
-      error = "Choose a file up to 4 MB.";
+    } else if (file && file.size > 2900000) {
+      error = "Choose a file up to 2.9 MB.";
     }
     media.setCustomValidity(error);
     media.reportValidity();
@@ -63,8 +63,8 @@
       if (repair) {
         document.getElementById("ack-ref").textContent = result.reference;
         document.getElementById("receipt-status").textContent = result.receiptSent
-          ? "We’ve sent your reference number by email."
-          : "We couldn’t send your confirmation email. Save the reference above. You don’t need to submit another report.";
+          ? "Your confirmation email has been queued."
+          : "We couldn’t confirm that your email was sent. Save the reference above. You don’t need to submit another report.";
         const card = document.getElementById("ack-card");
         card.classList.add("is-visible");
         form.replaceWith(card);

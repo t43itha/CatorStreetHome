@@ -43,22 +43,51 @@ async function attachment(file) {
     else if (brand === 'qt  ') ext = 'mov';
     else if (/^(isom|iso[2-9]|mp4[12]|avc1|M4V )$/.test(brand)) ext = 'mp4';
   }
-  return ext ? [{ filename: 'repair.' + ext, content: bytes.toString('base64') }] : null;
+  if (!ext) return null;
+  const types = {
+    jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic',
+    heif: 'image/heif', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm'
+  };
+  return [{
+    '@odata.type': '#microsoft.graph.fileAttachment',
+    name: 'repair.' + ext, contentType: types[ext], contentBytes: bytes.toString('base64')
+  }];
 }
 
-async function send(key, message) {
+async function getToken() {
+  const { M365_TENANT_ID, M365_CLIENT_ID, M365_CLIENT_SECRET } = process.env;
+  const url = 'https://login.microsoftonline.com/' + encodeURIComponent(M365_TENANT_ID) + '/oauth2/v2.0/token';
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const response = await fetch(url, {
       method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + process.env.RESEND_API_KEY,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': key
-      },
-      body: JSON.stringify({ from: process.env.RESEND_FROM, ...message }),
-      signal: AbortSignal.timeout(10000)
+      body: new URLSearchParams({
+        client_id: M365_CLIENT_ID, client_secret: M365_CLIENT_SECRET,
+        grant_type: 'client_credentials', scope: 'https://graph.microsoft.com/.default'
+      }),
+      signal: AbortSignal.timeout(6000)
     });
-    return response.ok && Boolean((await response.json()).id);
+    return response.ok && (await response.json()).access_token;
+  } catch {
+    return null;
+  }
+}
+
+async function send(token, { to, replyTo, subject, text, attachments }) {
+  const sender = encodeURIComponent(process.env.M365_SENDER);
+  const message = {
+    subject, body: { contentType: 'Text', content: text },
+    toRecipients: [{ emailAddress: { address: to } }],
+    replyTo: [{ emailAddress: { address: replyTo } }],
+    attachments
+  };
+  const body = JSON.stringify({ message, saveToSentItems: true });
+  try {
+    const response = await fetch('https://graph.microsoft.com/v1.0/users/' + sender + '/sendMail', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body, signal: AbortSignal.timeout(9000)
+    });
+    return response.status === 202;
   } catch {
     return false;
   }
@@ -95,29 +124,36 @@ export default {
         [...form].some(([key, value]) => key !== 'attachment' && (typeof value !== 'string' || value.length > 10000))) {
       return fail(400, 'Please check your email address and all required fields.');
     }
-    if (form.getAll('attachment').length > 1 || (file && (!isRepair || typeof file === 'string' || file.size > 4000000))) {
-      return fail(400, 'Please attach one photo or video up to 4 MB.');
+    if (form.getAll('attachment').length > 1 || (file && (!isRepair || typeof file === 'string' || file.size > 2900000))) {
+      return fail(400, 'Please attach one photo or video up to 2.9 MB.');
     }
     const attachments = await attachment(file);
     if (attachments === null) return fail(400, 'Please choose a supported photo or video.');
-    if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM) {
+    if (!process.env.M365_TENANT_ID || !process.env.M365_CLIENT_ID ||
+        !process.env.M365_CLIENT_SECRET || !process.env.M365_SENDER) {
       return fail(503, 'Online submissions are temporarily unavailable.');
     }
 
-    // A retry of the same submission keeps its reference and Resend idempotency keys.
+    const token = await getToken();
+    if (!token) return fail(503, 'Online submissions are temporarily unavailable.');
+
+    // A retry keeps its reference so the office can identify duplicate reports.
     const reference = 'CSPS-' + createHash('sha256').update(id).digest('hex').slice(0, 12).toUpperCase();
     const subject = isRepair ? 'Repair report ' + reference : 'New enquiry from catorstreet.com';
     const lines = fields.flatMap(field => form.getAll(field).filter(Boolean).map(value =>
       field.replaceAll('_', ' ') + ': ' + value));
-    const accepted = await send('office/' + id, {
-      to: inbox, reply_to: email, subject, text: [subject, ...lines].join('\n\n'), attachments
+    if (Buffer.byteLength(lines.join('\n\n')) > 64000) {
+      return fail(400, 'Please shorten your message and try again.');
+    }
+    const accepted = await send(token, {
+      to: inbox, replyTo: email, subject, text: [subject, ...lines].join('\n\n'), attachments
     });
     if (!accepted) return fail(502, 'We could not confirm submission. Please try again.');
     if (!isRepair) return Response.json({ ok: true });
 
     // Never echo user-supplied content or property details to an unverified address.
-    const receiptSent = await send('tenant/' + id, {
-      to: email, reply_to: inbox, subject: 'Cator Street repair report ' + reference,
+    const receiptSent = await send(token, {
+      to: email, replyTo: inbox, subject: 'Cator Street repair report ' + reference,
       text: 'Thank you for submitting your repair report to Cator Street Property Services.\n\n' +
         'Your reference is ' + reference + '. Please keep it for your records.\n\n' +
         'If the issue gets worse or becomes urgent, call 07879 308117 and quote this reference.'
