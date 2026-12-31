@@ -85,21 +85,16 @@
     <section>
       <div class="wrap">
         <div class="ack-card" id="ack-card" role="status" aria-live="polite">
-          <span class="eyebrow">Report recorded</span>
-          <h2 id="ack-heading">We have received your report</h2>
-          <p id="ack-greeting">Hello,</p>
-          <p id="ack-body">Thank you for reporting your issue. We have received your report and recorded it under reference <span class="ack-ref" id="ack-ref">CSPS</span>. We will review the information and contact you if we need any further details or to arrange access.</p>
+          <h2 tabindex="-1" id="ack-heading">Thank you for submitting your report</h2>
+          <p>Keep your reference number <span class="ack-ref" id="ack-ref"></span> for any follow-up.</p>
+          <p id="receipt-status"></p>
           <p>If the situation changes or becomes urgent, please update us by phone on <a class="text-link" href="tel:+447879308117">07879 308117</a> or email <a class="text-link" href="mailto:info@catorstreet.com">info@catorstreet.com</a>. If there is immediate danger to life or a serious emergency, contact the relevant emergency service.</p>
           <p>Kind regards,<br /><strong>Cator Street Property Services</strong></p>
         </div>
 
         <div class="report-layout">
-          <form class="report-form" id="repair-form" action="https://formsubmit.co/info@catorstreet.com" method="POST" enctype="multipart/form-data">
-            <input type="hidden" name="_subject" id="form-subject" value="Tenant repair report – catorstreet.com" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_autoresponse" id="report-receipt" value="Thank you for submitting your repair report to Cator Street Property Services. Please keep this copy for your records." />
-            <input type="hidden" name="_next" id="form-next" value="" />
-            <input type="hidden" name="report_reference" id="report-reference" value="" />
+          <form class="report-form" id="repair-form" action="/api/forms" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="kind" value="repair" />
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
             <div id="report-progress" hidden>
@@ -261,10 +256,10 @@
               <legend tabindex="-1">Photos, declaration &amp; privacy</legend>
 
               <div class="field">
-                <label for="issue-media">Photos or short video (optional)</label>
+                <label for="issue-media">Photo or short video (optional)</label>
                 <div class="file-upload-box">
-                  <input id="issue-media" name="attachment" type="file" accept="image/*,video/*" />
-                  <span class="field-help">A clear photo of the issue (plus a wider shot showing where it is) helps us understand the problem faster. <strong>Privacy note:</strong> please only upload images or clips of the issue itself and avoid including people, personal documents or unrelated personal items.</span>
+                  <input id="issue-media" name="attachment" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.mp4,.mov,.webm" />
+                  <span class="field-help">One file up to 2.9 MB. Choose a JPG, PNG, WebP, HEIC, HEIF, MP4, MOV or WebM file. <strong>Privacy note:</strong> please only upload images or clips of the issue itself and avoid including people, personal documents or unrelated personal items.</span>
                 </div>
               </div>
 
@@ -280,14 +275,16 @@
                 <p>For full details on how we handle personal data and your rights, please read our <a href="../assets/documents/privacy-notice-gdpr.pdf">Privacy Notice (PDF)</a>.</p>
               </div>
 
-              <p class="field-help">We’ll email a copy of your report to <strong id="receipt-address" style="overflow-wrap:anywhere">the address you entered</strong>. Please check it’s correct before submitting.</p>
+              <p class="field-help">We’ll email your reference number to <strong id="receipt-address" style="overflow-wrap:anywhere">the address you entered</strong>. Please check it’s correct before submitting.</p>
               <p class="field-help">Before submitting, please ensure immediate safety emergencies have been reported to emergency services first.</p>
             </fieldset>
 
             <div class="submit-row">
               <button type="button" class="btn btn-secondary" id="report-back" hidden>Back</button>
-              <button type="submit" class="btn btn-primary">Submit repair report →</button>
+              <button type="submit" class="btn btn-primary" disabled>Submit repair report →</button>
             </div>
+            <p class="field-help" role="status" id="form-status"></p>
+            <p class="field-help" id="form-help">To report the issue directly, call <a class="text-link" href="tel:+447879308117">07879 308117</a> or email <a class="text-link" href="mailto:info@catorstreet.com">info@catorstreet.com</a>.</p>
           </form>
 
           <aside class="report-aside" aria-label="Guidance and what happens next">
@@ -295,7 +292,7 @@
               <span class="eyebrow">What happens next</span>
               <h3>How we handle your report</h3>
               <ul>
-                <li>Your report is logged with a reference number against your property record.</li>
+                <li>You’ll see a reference number after you submit your report.</li>
                 <li>We review the category, urgency and any photos you provide.</li>
                 <li>Where required, we liaise with the landlord and instruct an appropriate contractor.</li>
                 <li>We will contact you if we need further information or to arrange property access.</li>
@@ -414,11 +411,6 @@
       const urgentTriggers = document.querySelectorAll(".urgent-trigger");
       const urgencyNone = document.getElementById("urgency-none");
       const urgentAlert = document.getElementById("urgent-alert");
-      const subjectInput = document.getElementById("form-subject");
-      const nextInput = document.getElementById("form-next");
-      const refInput = document.getElementById("report-reference");
-      const ackCard = document.getElementById("ack-card");
-
       function syncDateNotSure() {
         const unsure = dateNotSure.checked;
         dateInput.disabled = unsure;
@@ -439,15 +431,6 @@
         }
       });
 
-      function generateRef() {
-        const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, "0");
-        const d = String(now.getDate()).padStart(2, "0");
-        const rand = String(Math.floor(1000 + Math.random() * 9000));
-        return `CSPS-${y}${m}${d}-${rand}`;
-      }
-
       const steps = Array.from(form.querySelectorAll("fieldset"));
       const progress = document.getElementById("report-progress");
       const bar = progress.querySelector("progress");
@@ -455,8 +438,6 @@
       const back = document.getElementById("report-back");
       const forward = form.querySelector('button[type="submit"]');
       const submitLabel = forward.textContent;
-      const receipt = document.getElementById("report-receipt");
-      const receiptMessage = receipt.value;
       let current = 0;
 
       function showStep(index, moveFocus = true) {
@@ -495,66 +476,10 @@
         if (current < steps.length - 1) {
           event.preventDefault();
           showStep(current + 1);
-          return;
         }
-
-        const address = document.getElementById("property-address").value.trim();
-        const postcode = document.getElementById("property-postcode").value.trim();
-        const fullAddress = postcode ? `${address}, ${postcode}` : address;
-        const tenantName = document.getElementById("tenant-name").value.trim();
-        const category = document.getElementById("issue-category").value || "your property issue";
-        const ref = generateRef();
-
-        refInput.value = ref;
-        receipt.value = `${receiptMessage} Your report reference is ${ref}. If the issue gets worse or becomes urgent, please call 07879 308117 and quote this reference.`;
-        subjectInput.value = `We have received a report – ${fullAddress} (${ref})`;
-
-        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-          nextInput.value = `${window.location.origin}${window.location.pathname}?submitted=1`;
-        } else {
-          nextInput.removeAttribute("name");
-        }
-
-        try {
-          sessionStorage.setItem("csps_last_report", JSON.stringify({
-            ref,
-            address: fullAddress,
-            tenantName,
-            category
-          }));
-        } catch (_) {}
       });
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("submitted") === "1") {
-        let data = null;
-        try {
-          data = JSON.parse(sessionStorage.getItem("csps_last_report") || "null");
-        } catch (_) {}
-
-        const address = (data && data.address) || "your property";
-        const tenantName = (data && data.tenantName) || "Tenant";
-        const category = (data && data.category) || "your maintenance issue";
-        const ref = (data && data.ref) || "recorded";
-
-        document.getElementById("ack-heading").textContent = `We have received your report – ${address}`;
-        document.getElementById("ack-greeting").textContent = `Hello ${tenantName},`;
-        const body = document.getElementById("ack-body");
-        body.textContent = "";
-        body.append(
-          `Thank you for reporting ${category} at ${address}. We have received your report and recorded it under reference `
-        );
-        const refSpan = document.createElement("span");
-        refSpan.className = "ack-ref";
-        refSpan.textContent = ref;
-        body.append(refSpan);
-        body.append(
-          ". We will review the information and contact you if we need any further details or to arrange access."
-        );
-        ackCard.classList.add("is-visible");
-        ackCard.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
     })();
   </script>
+  <script src="../assets/forms.js"></script>
 </body>
 </html>
